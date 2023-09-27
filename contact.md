@@ -6,7 +6,7 @@
 * [Instagram](https://www.instagram.com/sell.done)
 * [Meta](https://www.facebook.com/selldone)
 * [Youtube](https://www.youtube.com/@selldone)
-* [Reffit](https://www.reddit.com/r/Selldone)
+* [Reddit](https://www.reddit.com/r/Selldone)
 
 
 [Contacts Detail](https://selldone.com/contact)
