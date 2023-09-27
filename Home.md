@@ -44,7 +44,7 @@ For a detailed breakdown of each component, including props, events, slots, and 
 
 ## Feedback and Contributions
 
-We're always looking to improve and expand our component collection. If you have feedback, suggestions, or want to contribute to the **Storefront** components, please [reach out to us](#contact) or check out our [contribution guidelines](#contribution-guide).
+We're always looking to improve and expand our component collection. If you have feedback, suggestions, or want to contribute to the **Storefront** components, please [reach out to us](contact) or check out our [contribution guidelines](contribution-guide).
 
 ---
 
