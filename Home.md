@@ -1,3 +1,5 @@
+# Commerce Components
+
 ### Welcome to the **Storefront** components documentation! 🎉
 
 If you're looking to supercharge your online storefront with Vue components that are both powerful and easy to integrate, you're in the right place. 
