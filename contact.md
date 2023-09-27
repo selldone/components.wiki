@@ -1,4 +1,4 @@
-# Niomatic
+# Selldone® Business OS™ [Niomatic]
  Niomatic is a technology company that is the parent company of Selldone. We are working on high-tech and practical AI and automation projects. 
 
 * [Linkedin](https://www.linkedin.com/company/selldone)
