@@ -1,82 +1,67 @@
-# Selldone Open Source Contribution Guide
+# Contribution Guide
 
----
+Thank you for your interest in improving Selldone Components. This page explains how to propose changes, how to set up
+the library for local development, and the conventions we follow. The organization-wide rules are in the
+[Selldone Contributing guide](https://github.com/selldone/.github/blob/main/CONTRIBUTING.md) and the
+[Code of Conduct](https://github.com/selldone/.github/blob/main/CODE_OF_CONDUCT.md); please read them first.
 
-Welcome to the Selldone Open Source Contribution Guide! We're thrilled that you're interested in contributing to our projects. This guide aims to provide a clear overview of how you can contribute and what to expect during the process.
+## Ways to contribute
 
----
+- **Report a bug** — open an [issue](https://github.com/selldone/components/issues) with steps to reproduce, the component name and your browser.
+- **Suggest an improvement** — open an issue describing the use case before you write a large change.
+- **Fix or improve code** — send a pull request.
+- **Improve translations** — texts live in [selldone/translate](https://github.com/selldone/translate), not in this repository.
+- **Report a vulnerability** — never in a public issue. Email [security@selldone.com](mailto:security@selldone.com) and see the [Security policy](https://github.com/selldone/.github/blob/main/SECURITY.md).
 
-## Table of Contents
+## Getting started
 
-1. [Code of Conduct](#code-of-conduct)
-2. [Getting Started](#getting-started)
-3. [How to Contribute](#how-to-contribute)
-4. [Pull Request Process](#pull-request-process)
-5. [Coding Standards](#coding-standards)
-6. [Feedback and Questions](#feedback-and-questions)
+1. **Fork** [selldone/components](https://github.com/selldone/components) to your GitHub account.
+2. **Clone** your fork and add the original repository as `upstream` to keep your fork in sync.
+3. **Create a branch** for each change.
 
----
+## Local development
 
-## Code of Conduct
+The library is consumed as source by an app such as the [Storefront](https://github.com/selldone/storefront). Link it
+with Yarn (from [DEVELOPMENT.md](https://github.com/selldone/components/blob/main/DEVELOPMENT.md)):
 
-We believe in fostering an inclusive, welcoming environment. All contributors are expected to adhere to our Code of Conduct. Please ensure you read and understand it before contributing.
+```bash
+# In this repository: link the library
+yarn link
 
----
+# Link the other Selldone libraries to this project
+yarn link "@selldone/core-js"
+yarn link "@selldone/sdk-storefront"
+yarn link "@selldone/sdk-backoffice"
+yarn link "@selldone/sdk-community"
+yarn link "@selldone/sdk-vendor"
+yarn link "@selldone/page-builder"
+```
 
-## Getting Started
+Then, in your app, run `yarn link "@selldone/components-vue"` and start the dev server. To undo a link, run
+`yarn unlink "<package>"` in the app and then `yarn install`.
 
-1. **Fork the Repository**: Start by forking the desired Selldone repository to your GitHub account.
+## Conventions
 
-2. **Clone the Forked Repository**: Once forked, clone the repository to your local machine to start making changes.
+- **Naming** — start component names with the family prefix: `S` storefront, `B` backoffice, `U` UI, `C` community. Put each component in its own folder under the matching top-level folder. See [Component Families](Component-Families).
+- **Texts** — never hard-code user-facing strings; use `$t()` keys from [Translate](https://github.com/selldone/translate). Add new English keys there.
+- **APIs** — call Selldone through the SDKs (`window.$storefront`, `window.$backoffice`, …), not raw URLs.
+- **Style** — follow the existing code style (TypeScript, Vue 3 options API with Vuetify 3). The project uses ESLint and Prettier.
+- **Comments** — explain non-obvious logic and keep the existing comment structure.
+- **Performance** — load heavy dependencies (charts, maps, editors) asynchronously, as `components-mandetory.ts` does for `apexchart`, `u-qrcode` and `u-lottie`.
 
-3. **Set Upstream**: Ensure you keep your fork synchronized with the main repository by setting up an upstream remote.
+## Pull request process
 
----
+1. Push your branch to your fork.
+2. Open a pull request against `main` with a clear description, screenshots for UI changes, and the components you touched.
+3. Address review feedback.
+4. A maintainer merges the pull request when it is approved.
 
-## How to Contribute
+## Questions
 
-1. **Find an Issue**: Look for open issues in the repository. If you're new, look for those tagged as "good first issue".
+Ask in an [issue](https://github.com/selldone/components/issues) or see [Contact](contact).
 
-2. **Create a Branch**: Always create a new branch for your changes. This keeps the commit history clean and straightforward.
+## Next steps
 
-3. **Make Changes**: Implement your changes, enhancements, or bug fixes.
-
-4. **Write Tests**: Ensure that your changes are well-tested. Add new tests or modify existing ones as necessary.
-
-5. **Document Your Changes**: Update READMEs, wikis, or other documentation to reflect your changes, if applicable.
-
-6. **Commit Your Changes**: Make sure to write clear, concise commit messages that explain your changes.
-
----
-
-## Pull Request Process
-
-1. **Push to Your Fork**: Once you've committed all your changes, push the branch to your forked repository on GitHub.
-
-2. **Open a Pull Request (PR)**: Go to the main repository and open a new PR. Ensure you provide a detailed description of your changes.
-
-3. **Review**: Maintainers or project contributors will review your PR. They might suggest changes or improvements.
-
-4. **Address Feedback**: If there's feedback, make the necessary changes to your PR.
-
-5. **Merge**: Once approved, a maintainer will merge your PR into the main repository.
-
----
-
-## Coding Standards
-
-- **Code Style**: Adhere to the coding style used throughout the project. This ensures consistency and readability.
-  
-- **Comments**: Comment your code where necessary. Explain complex logic or decisions that might not be immediately obvious to others.
-  
-- **Performance**: Always consider performance. Ensure your code is optimized and doesn't introduce performance regressions.
-
----
-
-## Feedback and Questions
-
-We value your feedback. If you have suggestions to improve the contribution process or have questions about how things work, please reach out. We're here to help!
-
----
-
-Thank you for being a part of the Selldone open-source community. Your contributions help make our projects better, and we appreciate your effort and dedication. Happy coding! 🚀
+- [Getting Started](Getting-Started)
+- [Component Families](Component-Families)
+- [Organization support](https://github.com/selldone/.github/blob/main/SUPPORT.md)
